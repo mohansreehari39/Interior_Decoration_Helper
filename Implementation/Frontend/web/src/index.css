@@ -95,6 +95,24 @@ button {
   opacity: 0.5;
 }
 
+.navbar__upload {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.navbar__upload:hover {
+  opacity: 1;
+}
+
+.navbar__upload input {
+  display: none;
+}
+
 /* Home page */
 
 .home {
