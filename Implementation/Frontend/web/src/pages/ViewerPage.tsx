@@ -5,7 +5,7 @@ import { Sidebar } from "../components/layout/Sidebar";
 import { Toolbar } from "../components/layout/Toolbar";
 import { SceneCanvas, type CameraMode } from "../components/viewer/SceneCanvas";
 import { useCanvasCapture } from "../hooks/useCanvasCapture";
-import { downloadProjectJson } from "../lib/projectFile";
+import { downloadProjectJson, readFileAsDataUrl } from "../lib/projectFile";
 import { useProjectStore } from "../store/projectStore";
 
 export function ViewerPage() {
@@ -13,7 +13,7 @@ export function ViewerPage() {
   const project = useProjectStore((s) =>
     projectId ? s.projects[projectId] : undefined,
   );
-  const setFloorPlanFileName = useProjectStore((s) => s.setFloorPlanFileName);
+  const setFloorPlan = useProjectStore((s) => s.setFloorPlan);
 
   const [mode, setMode] = useState<CameraMode>("walk");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -30,9 +30,12 @@ export function ViewerPage() {
     <div className="page page--viewer">
       <NavBar
         project={project}
-        onUploadFloorPlan={(file) =>
-          setFloorPlanFileName(project.id, file.name)
-        }
+        onUploadFloorPlan={async (file) => {
+          const imageDataUrl = file.type.startsWith("image/")
+            ? await readFileAsDataUrl(file)
+            : undefined;
+          setFloorPlan(project.id, file.name, imageDataUrl);
+        }}
       />
       <div className="viewer">
         <Sidebar project={project} />

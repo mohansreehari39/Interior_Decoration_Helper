@@ -29,3 +29,13 @@ export function readProjectJsonFile(file: File): Promise<Project> {
     reader.readAsText(file);
   });
 }
+
+/** Reads a file (e.g. an uploaded floor plan) as a data URL, for local preview/storage. */
+export function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}

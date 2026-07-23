@@ -14,7 +14,7 @@ interface ProjectStoreState {
   deleteProject: (id: string) => void;
   setActiveProject: (id: string | null) => void;
   renameProject: (id: string, name: string) => void;
-  setFloorPlanFileName: (id: string, fileName: string) => void;
+  setFloorPlan: (id: string, fileName: string, imageDataUrl?: string) => void;
 
   addDimensionItem: (
     projectId: string,
@@ -74,14 +74,18 @@ export const useProjectStore = create<ProjectStoreState>()(
         });
       },
 
-      setFloorPlanFileName: (id, fileName) => {
+      setFloorPlan: (id, fileName, imageDataUrl) => {
         set((state) => {
           const project = state.projects[id];
           if (!project) return state;
           return {
             projects: {
               ...state.projects,
-              [id]: touch({ ...project, floorPlanFileName: fileName }),
+              [id]: touch({
+                ...project,
+                floorPlanFileName: fileName,
+                floorPlanImageDataUrl: imageDataUrl,
+              }),
             },
           };
         });
