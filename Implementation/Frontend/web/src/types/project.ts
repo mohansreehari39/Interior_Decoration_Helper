@@ -20,6 +20,8 @@ export interface Project {
   updatedAt: string;
   /** Name of the uploaded floor-plan file, once upload/parsing exists. */
   floorPlanFileName?: string;
+  /** Data URL of the uploaded floor plan, kept for preview until real parsing exists. */
+  floorPlanImageDataUrl?: string;
   dimensionItems: DimensionItem[];
 }
 

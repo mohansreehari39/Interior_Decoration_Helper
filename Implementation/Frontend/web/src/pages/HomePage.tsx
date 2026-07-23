@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { NavBar } from "../components/layout/NavBar";
-import { readProjectJsonFile } from "../lib/projectFile";
+import { readFileAsDataUrl, readProjectJsonFile } from "../lib/projectFile";
 import { useProjectStore } from "../store/projectStore";
 
 export function HomePage() {
@@ -9,7 +9,7 @@ export function HomePage() {
   const projects = useProjectStore((s) => s.projects);
   const createProject = useProjectStore((s) => s.createProject);
   const deleteProject = useProjectStore((s) => s.deleteProject);
-  const setFloorPlanFileName = useProjectStore((s) => s.setFloorPlanFileName);
+  const setFloorPlan = useProjectStore((s) => s.setFloorPlan);
   const importProject = useProjectStore((s) => s.importProject);
 
   const [name, setName] = useState("");
@@ -20,11 +20,16 @@ export function HomePage() {
     (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
   );
 
-  const handleCreate = (e: React.FormEvent) => {
+  const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
     const id = createProject(name.trim());
-    if (floorPlanFile) setFloorPlanFileName(id, floorPlanFile.name);
+    if (floorPlanFile) {
+      const imageDataUrl = floorPlanFile.type.startsWith("image/")
+        ? await readFileAsDataUrl(floorPlanFile)
+        : undefined;
+      setFloorPlan(id, floorPlanFile.name, imageDataUrl);
+    }
     navigate(`/viewer/${id}`);
   };
 
