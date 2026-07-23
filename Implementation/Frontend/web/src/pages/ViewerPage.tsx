@@ -13,6 +13,7 @@ export function ViewerPage() {
   const project = useProjectStore((s) =>
     projectId ? s.projects[projectId] : undefined,
   );
+  const setFloorPlanFileName = useProjectStore((s) => s.setFloorPlanFileName);
 
   const [mode, setMode] = useState<CameraMode>("walk");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -27,7 +28,12 @@ export function ViewerPage() {
 
   return (
     <div className="page page--viewer">
-      <NavBar project={project} />
+      <NavBar
+        project={project}
+        onUploadFloorPlan={(file) =>
+          setFloorPlanFileName(project.id, file.name)
+        }
+      />
       <div className="viewer">
         <Sidebar project={project} />
         <div className="viewer__stage">
