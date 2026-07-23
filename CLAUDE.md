@@ -25,3 +25,11 @@ idh: add build system and subject folders
 - add web app skeleton with react-three-fiber viewer
 - point generated assets to a common gitignored output/ folder
 ```
+
+## GitHub CLI
+
+The `gh` CLI is installed and authenticated for this repo (remote:
+`mohansreehari39/Interior_Decoration_Helper`). Use it to push branches and
+open pull requests instead of only leaving changes local — give each PR a
+clear title (following the `idh: ` commit convention) and a description
+with a summary and test plan.
