@@ -12,4 +12,8 @@ Expect content such as:
 - Manual QA checklists for each milestone's success criteria
 - Accuracy benchmarks for the plan-parsing worker (Milestone 2+)
 
-Currently empty — no tests yet, since there's no implementation to test.
+## Contents
+
+- [`sample-floor-plans/`](sample-floor-plans/README.md) — real floor-plan
+  images (with license/attribution) for manually testing the upload flow
+  in the web app before the parsing pipeline exists.
